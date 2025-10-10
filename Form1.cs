@@ -171,12 +171,12 @@ namespace BTQT
             eventLog1.Source = "DrumKit";
             eventLog1.Log = "Application";
 
-            using (var ms = new System.IO.MemoryStream(Resource1.volume_up))
-            {
-                notifyIcon1.Icon = new Icon(ms);
-            }
-            notifyIcon1.Text = "Tắt âm thanh";
-            notifyIcon1.Visible = true;
+            //using (var ms = new System.IO.MemoryStream(Resource1.volume_up))
+            //{
+            //    notifyIcon1.Icon = new Icon(ms);
+            //}
+            //notifyIcon1.Text = "Tắt âm thanh";
+            //notifyIcon1.Visible = true;
 
             this.trackBar1.Value = (int)(currentVolume * 100);
         }
@@ -258,6 +258,12 @@ namespace BTQT
             currentVolume = this.trackBar1.Value / 100f;
             if(volumeChannel != null)
                 volumeChannel.Volume = currentVolume;
+        }
+
+        private void Form1_Resize(object sender, EventArgs e)
+        {
+            panel1.Left = (this.ClientSize.Width - panel1.Width) / 2;
+            panel1.Top = (this.ClientSize.Height - panel1.Height) / 2;
         }
     }
 }
